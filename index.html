@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Faizan News - Pakistan, world, sports and technology updates.">
+<title>Faizan News | Your News, Your Voice</title>
+<style>
+:root{--navy:#102b50;--blue:#1d4d7d;--paper:#f3f6fa;--ink:#17243a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(120deg,#102b50,#1d4d7d);color:#fff;padding:28px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,6vw,42px);letter-spacing:1px}
+header p{margin:9px 0 0;color:#dce8f5}
+nav{background:#0b203b;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:10px}
+nav button{background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:6px;cursor:pointer}
+nav button:hover,nav button.active{background:#2d6399}
+main{max-width:1050px;margin:24px auto;padding:0 16px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h2{color:var(--navy);margin:0 0 14px}
+.search{width:100%;max-width:360px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px}
+.notice{background:#e8f0fa;border-left:4px solid #2d6399;padding:12px 14px;border-radius:6px;margin:18px 0;color:#29415f;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #14243a12}
+.art{height:120px;background:linear-gradient(135deg,#17395f,#4c80ad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px}
+.content{padding:16px}
+.tag{font-size:11px;font-weight:bold;letter-spacing:.8px;color:#28649b}
+.card h3{margin:8px 0;color:var(--navy);font-size:19px}
+.card p{color:#526174;line-height:1.5;margin:0 0 12px}
+.meta{font-size:12px;color:#7b8796}
+.empty{display:none;background:white;padding:22px;border-radius:10px;color:#526174}
+footer{margin-top:40px;background:var(--navy);color:#e7eef7;text-align:center;padding:25px 16px}
+footer p{margin:6px 0;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>FAIZAN NEWS</h1>
+  <p>Your News, Your Voice</p>
+</header>
+<nav aria-label="News categories">
+  <button class="active" data-category="All">Home</button>
+  <button data-category="Pakistan">Pakistan</button>
+  <button data-category="World">World</button>
+  <button data-category="Sports">Sports</button>
+  <button data-category="Technology">Technology</button>
+</nav>
+<main>
+  <div class="topline">
+    <h2>Latest Updates</h2>
+    <input class="search" id="search" type="search" placeholder="Search news..." aria-label="Search news">
+  </div>
+  <div class="notice"><strong>Welcome to Faizan News.</strong> This is your starter website. The cards below are sample placeholders, not live or verified news. Replace them with accurate articles and sources before publishing.</div>
+  <section class="grid" id="newsGrid">
+    <article class="card" data-category="Pakistan">
+      <div class="art" aria-hidden="true">🇵🇰</div>
+      <div class="content"><span class="tag">PAKISTAN</span><h3>Pakistan News Desk</h3><p>Publish verified national updates here, with the date and a link to the original source.</p><div class="meta">Sample section • Not a news report</div></div>
+    </article>
+    <article class="card" data-category="World">
+      <div class="art" aria-hidden="true">🌍</div>
+      <div class="content"><span class="tag">WORLD</span><h3>World News Desk</h3><p>Share important international developments with reliable sources and clear context.</p><div class="meta">Sample section • Not a news report</div></div>
+    </article>
+    <article class="card" data-category="Sports">
+      <div class="art" aria-hidden="true">🏏</div>
+      <div class="content"><span class="tag">SPORTS</span><h3>Sports Updates</h3><p>Add match reports, results and sports updates after checking official sources.</p><div class="meta">Sample section • Not a news report</div></div>
+    </article>
+    <article class="card" data-category="Technology">
+      <div class="art" aria-hidden="true">💻</div>
+      <div class="content"><span class="tag">TECHNOLOGY</span><h3>Technology Desk</h3><p>Cover technology, apps, phones and AI with accurate details and source links.</p><div class="meta">Sample section • Not a news report</div></div>
+    </article>
+  </section>
+  <p class="empty" id="empty">No matching articles found. Try another search or category.</p>
+</main>
+<footer>
+  <strong>FAIZAN NEWS</strong>
+  <p>Your News, Your Voice</p>
+  <p>© 2026 Faizan News. All rights reserved.</p>
+</footer>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];
+const cards=[...document.querySelectorAll('.card')];
+const search=document.getElementById('search');
+let selected='All';
+function update(){
+ const q=search.value.trim().toLowerCase(); let shown=0;
+ cards.forEach(card=>{
+  const categoryMatch=selected==='All'||card.dataset.category===selected;
+  const textMatch=card.innerText.toLowerCase().includes(q);
+  card.hidden=!(categoryMatch&&textMatch);
+  if(!card.hidden) shown++;
+ });
+ document.getElementById('empty').style.display=shown?'none':'block';
+}
+buttons.forEach(button=>button.addEventListener('click',()=>{
+ selected=button.dataset.category;
+ buttons.forEach(b=>b.classList.toggle('active',b===button));
+ update();
+}));
+search.addEventListener('input',update);
+</script>
+</body>
+</html>
